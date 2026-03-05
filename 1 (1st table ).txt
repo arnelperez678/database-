@@ -1,0 +1,55 @@
+1 (1st table )
+CREATE TABLE Orders (
+    OrderID AUTOINCREMENT PRIMARY KEY,
+    CustomerID LONG,
+    EmployeeID LONG,
+    OrderDate DATETIME,
+    ShipperID LONG
+);
+
+2.INSERT INTO Orders (CustomerID, EmployeeID, OrderDate, ShipperID)
+VALUES (101, 5, #2026-03-05#, 2);
+
+3.SELECT OrderID, CustomerID, EmployeeID, OrderDate, ShipperID
+FROM Orders;
+
+2nd table 
+
+CREATE TABLE Customers (
+    CustomerID AUTOINCREMENT PRIMARY KEY,
+    CustomerName TEXT(100),
+    ContactName TEXT(100),
+    Address TEXT(255),
+    City TEXT(100),
+    PostalCode TEXT(20),
+    Country TEXT(100)
+);
+
+
+INSERT INTO Customers (CustomerName, ContactName, Address, City, PostalCode, Country)
+VALUES ('ABC Trading', 'John Cruz', '123 Market St', 'Manila', '1000', 'Philippines');
+
+SELECT * FROM Customers;
+
+(*INNER JOIN)
+SELECT Orders.OrderID, Customers.CustomerName, Orders.OrderDate
+FROM Customers
+INNER JOIN Orders
+ON Customers.CustomerID = Orders.CustomerID;
+
+(LEFT JOIN)
+SELECT Customers.CustomerName, Orders.OrderID
+FROM Customers
+LEFT JOIN Orders ON Customers.CustomerID = Orders.CustomerID
+ORDER BY Customers.CustomerName;
+
+RIGHT JOIN
+
+SELECT
+    Orders.OrderID,
+    Customers.CustomerName,
+    Orders.OrderDate
+FROM
+    Customers
+    RIGHT JOIN Orders ON Customers.CustomerID = Orders.CustomerID;
+	
